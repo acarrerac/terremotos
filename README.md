@@ -74,4 +74,4 @@ node tests/check.js
 
 ## Autor
 
-Amilcar Carrera-Cevallos · Universidad Casa Grande, Guayaquil, Ecuador · ORCID 0000-0001-5554-2649
+Amilcar Carrera-Cevallos · Guayaquil, Ecuador · ORCID 0000-0001-5554-2649
