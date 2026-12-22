@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Hay más terremotos de lo usual?</title>
+<meta name="description" content="¿Hay más terremotos de lo usual? Conteo de terremotos M6+ en el mundo desde 1976, comparado con el registro histórico y actualizado en vivo con el catálogo del USGS.">
+<meta property="og:title" content="¿Hay más terremotos de lo usual?"><meta property="og:type" content="website">
+<meta property="og:description" content="Terremotos M6+ del mundo frente al registro desde 1976, en vivo desde el catálogo del USGS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf9f6;--fg:#111;--mut:#6b6b66;--card:#fff;--line:#d9d7d0;--sel:#e6e5de}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eee;--mut:#a09f98;--card:#222220;--line:#3b3a36;--sel:#2c2b28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+.mono,th{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}
+.seg button{font:inherit;font-size:.82rem;border:0;background:none;color:var(--fg);padding:4px 10px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--bg);font-weight:600}
+input[type=date]{font:inherit;font-size:.85rem;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:28px}
+h1,.ans{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05}
+.ans{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1}
+.vsub{font-family:Georgia,serif;font-size:1.6rem;color:var(--mut);line-height:1.2;margin-top:6px}
+.rule{border-top:1px solid var(--line);padding-top:10px;margin:0 0 26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:34px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:7px 8px;font-size:.88rem}td:first-child{width:22px}
+td.r{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;width:110px}
+tr.on td{background:var(--sel);font-weight:600}tr.on td:first-child{border-radius:8px 0 0 8px}tr.on td:last-child{border-radius:0 8px 8px 0}
+.chip{display:block;width:16px;height:10px;border-radius:3px}
+.now{display:flex;gap:30px;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding:10px 8px;font-size:.88rem}
+.now b{font-size:1.4rem;font-family:ui-monospace,Menlo,monospace}
+.more{text-align:right;font-size:.75rem;color:var(--mut)}.more b{display:block;font-size:1.5rem;color:var(--fg)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+h2{font-size:1rem;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mut);font-size:.82rem;margin:6px 0 0}
+.thick{border:0;border-top:2px solid var(--fg);margin:34px 0 18px}
+.ctl{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ctl>div{display:flex;flex-direction:column;gap:5px}
+details{position:relative}summary{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px 12px;background:var(--card);font-size:.85rem;list-style:none;min-width:150px}
+#hlist{position:absolute;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:230px;overflow:auto;padding:6px 10px;width:190px;box-shadow:0 6px 18px #0002}
+#hlist label{display:flex;align-items:center;gap:8px;font-size:.85rem;padding:3px 0;cursor:pointer}
+#hlist label:has(input:checked)::after{content:"";margin-left:auto;width:8px;height:8px;border-radius:50%;background:#2e78d2}
+.hh{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem;padding:2px 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.hh a{color:var(--fg);text-decoration:underline;cursor:pointer}
+summary::after{content:"▾";float:right;margin-left:12px;color:var(--mut)}
+#tech>summary{border:0;background:none;padding:0;min-width:0;font-weight:700;color:var(--fg);margin-bottom:6px}#tech>summary::after{content:""}
+.cumhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mini{background:var(--card);border-radius:12px;padding:10px 14px;width:320px;box-shadow:0 2px 10px #0001}
+.mini .pc{font-size:.72rem;color:var(--mut)}.mini .pc b{font-size:1.4rem;color:var(--fg);margin-right:6px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.78rem;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}
+.dot,.sq{display:inline-block;margin-right:6px;vertical-align:middle}.dot{width:10px;height:10px;border-radius:50%}.sq{width:14px;height:10px;border-radius:2px}
+footer details p{font-size:.8rem;margin:8px 0}
+footer{color:var(--mut);font-size:.76rem;margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:720px){.hero,.grid2{grid-template-columns:1fr}}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.8rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:260px;display:none}#tip b{font-weight:700}#sc circle{cursor:pointer}
+</style></head><body><main>
+<noscript>Esta página necesita JavaScript para consultar el catálogo del USGS.</noscript>
+<div class="mono"><b style="color:var(--fg)">En vivo desde el catálogo del USGS</b> <span id="latest7" style="color:#4a78a8"></span></div>
+<hr class="thick" style="margin:10px 0 14px">
+<p style="font-style:italic;color:var(--mut);max-width:520px;margin:0 0 26px">Con frecuencia se pregunta: ¿está cambiando la tasa de terremotos? ¿Hay más terremotos de lo usual? Aquí dejamos que los datos respondan directamente.</p>
+<div class="top"><div style="display:flex;align-items:center;gap:10px"><span class="mono">Sobre</span><div class="seg" id="sWin"></div></div><div><label class="mono"><span id="endl">Año que termina</span>&nbsp; <input type="date" id="end" min="1977-01-01"></label><a id="back" href="#" class="mono" style="display:none;margin-left:12px;color:#2e78d2;text-decoration:underline">Volver a hoy</a></div></div>
+<div class="hero"><h1 id="title"></h1><div><div class="ans" id="verdict"></div><div class="vsub" id="vsub"></div></div></div>
+<p class="mono rule">Calculado a partir de todos los terremotos M6+ del mundo desde 1976</p>
+<div class="grid2">
+ <div><table><tr><th id="th1"></th><th colspan="2">La respuesta</th></tr><tbody id="bands"></tbody></table>
+  <div class="now"><b id="nowc"></b><span id="nowl"></span></div></div>
+ <div><div class="more" id="more"></div><svg id="hist"></svg><p class="sub" id="range" style="font-size:.95rem;color:var(--fg)"></p></div>
+</div>
+<div id="yc"><h2>Terremotos M6+ por año</h2><svg id="years"></svg><p class="sub" id="yfoot"></p></div>
+<hr class="thick"><p class="mono">Explora los datos</p>
+<div class="ctl">
+ <div><span class="mono">Magnitud</span><div class="seg" id="sMag"></div></div>
+ <div id="cPer"><span class="mono">Período</span><div class="seg" id="sPer"></div></div>
+ <div><span class="mono">Catálogo</span><div class="seg" id="sCat"></div></div>
+ <div id="cSpan" style="display:none"><span class="mono">Los gráficos muestran</span><div class="seg" id="sSpan"></div></div>
+ <div id="cHl"><span class="mono">Años destacados</span><details id="hlD"><summary id="hlsum"></summary><div id="hlist"></div></details></div>
+</div>
+<div id="s365"><div class="cumhead"><h2 id="ctitle" style="font-size:1.15rem;margin-top:30px"></h2>
+ <div class="mini"><div class="pc" id="mpct"></div><svg id="mini"></svg></div></div>
+<svg id="cum"></svg>
+<div class="legend" id="leg"></div><p class="sub" id="cnote"></p></div>
+<div id="s30" style="display:none">
+<h2 id="t1" style="font-size:1.15rem;margin-top:26px"></h2><div class="legend" id="l1" style="margin:4px 0 2px"></div>
+<svg id="sc"></svg><div id="tip" role="tooltip"></div><p class="sub" id="sctext"></p>
+<h2 id="t2" style="font-size:1.15rem;margin-top:30px"></h2><div class="legend" id="l2" style="margin:4px 0 8px"></div>
+<svg id="sb"></svg><p class="sub" id="sbnote"></p></div>
+<footer>
+<details id="tech" open><summary class="mono">Resumen técnico</summary>
+<p><b>De dónde vienen los datos.</b> Cada terremoto proviene del catálogo USGS ComCat, consultado con el servicio FDSN de eventos. Se excluyen explosiones, voladuras de cantera y otros eventos no tectónicos. Tu navegador consulta el catálogo y el feed del último día directamente, así que un terremoto de hace una hora ya se cuenta.</p>
+<p><b>Cómo se decide la respuesta.</b> Una lectura fija que los controles no mueven: terremotos M6+, réplicas incluidas, contados en los 365 días que terminan hoy y comparados con la misma ventana de cada año desde 1976. Elegir M7+ o mainshocks cambia los gráficos, no la respuesta. La vista de 30 días lee la misma serie en 30 días.</p>
+<p><b>Los cinco niveles.</b> Los bordes son los percentiles 5, 25, 75 y 95 de las ventanas pasadas: la banda central es la mitad de todos los años y cada extremo son cinco años de cada cien. Se mueven a medida que crece el registro; los conteos de la tabla son esos percentiles redondeados a terremotos enteros.</p>
+<p><b>Un año son 365 días.</b> Comparar un año calendario a medias con años completos lo favorecería o castigaría según la fecha, así que por defecto se usan doce meses completos que terminan hoy, medidos contra ventanas que terminaron en la misma fecha en años anteriores. El gráfico acumulado puede pasar al año calendario, comparado con la misma fecha de cada año pasado. El gráfico por año usa siempre ventanas de 365 días.</p>
+<p><b>Otras fechas.</b> El campo de fecha lleva toda la página al año, o a los 30 días, que terminan en cualquier día desde 1977. Ese año se compara con todos los demás años completos del registro, anteriores y posteriores.</p>
+<p><b>Los últimos 30 días.</b> No se compara con los mismos 30 días de cada año, sino con todos los demás períodos de 30 días desde 1976 (uno por día, unos 18 000), sin los que se solapan. Los terremotos no siguen un calendario. La frecuencia cuenta rachas separadas, no días: los días que califican y están a menos de 30 de distancia cuentan una vez.</p>
+<p><b>Magnitudes.</b> Se usa la magnitud preferida de ComCat, que para M6+ casi siempre es ya una Mw. A diferencia del sitio original, no se reemplazan una por una las magnitudes anteriores a 1984 por Mw (W-phase, GCMT, body-wave).</p>
+<p><b>Réplicas.</b> «Solo mainshocks» aplica el declustering de vecino más cercano de Zaliapin y Ben-Zion sobre M6+: cada terremoto se enlaza con el anterior más cercano según una medida que combina tiempo, distancia en 3D (la profundidad cuenta) y magnitud del anterior. El umbral entre réplicas y sismicidad de fondo se ajusta a los datos con una mezcla gaussiana. Solo se elimina un evento si su padre es anterior y de magnitud igual o mayor.</p>
+<p><b>El registro.</b> Empieza en 1976, cuando comienza el catálogo Global CMT. Solo se ofrecen M6+ y M7+: por debajo de M6, el conteo anual depende en parte de cuántos sismómetros operaban cada año.</p>
+<p><b>Rangos sombreados.</b> Las bandas del gráfico acumulado muestran dónde cayó, en cada día de la ventana, el 50 % y el 90 % central de las ventanas pasadas.</p></details>
+<p class="sub" id="snap" style="margin:12px 0"></p>
+<span id="status">Cargando catálogo USGS…</span></footer>
+</main><script>
+
+
+
+const FDSN="https://earthquake.usgs.gov/fdsnws/event/1/query";
+const LIVE="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson";
+const DAY=864e5,Y0=1976,REFRESH=300000;
+const $=id=>document.getElementById(id);
+let EV=[],MAIN=new Set(),MAINREADY=false,lastOK=0,BUSY=false;
+let TIPPTS=[];
+const isMain=e=>!MAINREADY||MAIN.has(e.id);
+const pad=n=>String(n).padStart(2,"0");
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+const isLive=()=>$("end").value===todayStr();
+const dlong=v=>new Date(Date.parse(v+"T00:00:00Z")).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const pk=e=>[e.id,e.t,e.lat,e.lon,e.dep,e.mag,e.place],un=a=>({id:a[0],t:a[1],lat:a[2],lon:a[3],dep:a[4],mag:a[5],place:a[6]});
+const toEv=f=>({id:f.id,t:f.properties.time,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],dep:f.geometry.coordinates[2]??10,mag:f.properties.mag,place:f.properties.place||""});
+/* Una sola petición de texto delimitado por | (mucho más liviano que GeoJSON) */
+async function fetchRange(a,b){
+  const p=new URLSearchParams({format:"text",starttime:a,minmagnitude:6,eventtype:"earthquake",orderby:"time-asc"});
+  if(b)p.set("endtime",b);
+  const r=await fetch(FDSN+"?"+p);
+  if(r.status===204)return[];
+  if(!r.ok)throw new Error("USGS respondió "+r.status);
+  const out=[];let C={id:0,time:1,lat:2,lon:3,dep:4,mag:10,place:12};   // el texto FDSN trae MagAuthor entre la magnitud y el lugar
+  for(const ln of (await r.text()).split("\n")){
+    if(!ln)continue;
+    if(ln[0]==="#"){const n=ln.slice(1).split("|").map(s=>s.trim()),g=k=>n.indexOf(k);
+      if(g("EventLocationName")>0)C={id:g("EventID"),time:g("Time"),lat:g("Latitude"),lon:g("Longitude"),dep:g("Depth/km"),mag:g("Magnitude"),place:g("EventLocationName")};
+      continue;}
+    const c=ln.split("|"),mag=+c[C.mag];if(!(mag>0))continue;
+    out.push({id:c[C.id],t:Date.parse(c[C.time].endsWith("Z")?c[C.time]:c[C.time]+"Z"),lat:+c[C.lat],lon:+c[C.lon],dep:+c[C.dep]||10,mag,place:c[C.place]||""});
+  }
+  return out;
+}
+async function fetchLive(){try{const j=await (await fetch(LIVE)).json();return j.features.filter(f=>f.properties.type==="earthquake"&&f.properties.mag>=6).map(toEv);}catch(e){return[];}}
+const merge=(...l)=>{const s=new Set();return l.flat().filter(e=>!s.has(e.id)&&s.add(e.id)).sort((a,b)=>a.t-b.t);};
+function fromCache(y){const h=store.get("eq6h4");if(!h||h.y!==y)return null;const c=store.get("eq6c4");
+  return{hist:h.ev.map(un),le:h.le,thr:h.thr,cur:c&&c.y===y?c.ev.map(un):[]};}
+async function refresh(){
+  if(BUSY)return;BUSY=true;
+  const nowY=new Date().getUTCFullYear();
+  if(ST.follow)$("end").value=todayStr();
+  try{
+    const c=fromCache(nowY);
+    if(!EV.length&&c){EV=merge(c.hist,c.cur);lastOK=Date.now();render();}   // pintado inmediato desde la caché
+    $("status").textContent="Actualizando desde el USGS…";
+    const [hist,cur,live]=await Promise.all([c?c.hist:fetchRange(Y0+"-01-01",nowY+"-01-01"),fetchRange(nowY+"-01-01"),fetchLive()]);
+    EV=merge(hist,cur,live);lastOK=Date.now();
+    store.set("eq6c4",{y:nowY,ev:cur.map(pk)});
+    render();                                                                // la respuesta no espera al declustering
+    await declusterAsync(hist,c?c.le:null,nowY,!c,c?c.thr:null);
+    render();
+  }catch(e){$("status").textContent="Error al consultar el USGS: "+e.message+". Reintentando en 5 min.";}
+  BUSY=false;
+}
+
+/* ---------- declustering Zaliapin & Ben-Zion ---------- */
+function gmm2(x){
+  const s=[...x].sort((a,b)=>a-b);
+  let mu=[s[s.length*.25|0],s[s.length*.75|0]],sd=[2,2],w=[.5,.5];
+  const pdf=(v,m,q)=>Math.exp(-.5*((v-m)/q)**2)/(q*2.5066);
+  for(let it=0;it<150;it++){
+    const r=x.map(v=>{const a=w[0]*pdf(v,mu[0],sd[0]),b=w[1]*pdf(v,mu[1],sd[1]);return a/((a+b)||1e-300);});
+    const n0=r.reduce((a,b)=>a+b,0),n1=x.length-n0;
+    if(n0<1||n1<1)break;
+    const m0=r.reduce((a,p,i)=>a+p*x[i],0)/n0,m1=x.reduce((a,v,i)=>a+(1-r[i])*v,0)/n1;
+    const s0=Math.sqrt(r.reduce((a,p,i)=>a+p*(x[i]-m0)**2,0)/n0)||.1;
+    const s1=Math.sqrt(x.reduce((a,v,i)=>a+(1-r[i])*(v-m1)**2,0)/n1)||.1;
+    mu=[m0,m1];sd=[s0,s1];w=[n0/x.length,n1/x.length];
+  }
+  const k=mu[0]<mu[1]?0:1,o=1-k;
+  for(let i=0;i<=2000;i++){
+    const v=mu[k]+(mu[o]-mu[k])*i/2000;
+    if(w[k]*pdf(v,mu[k],sd[k])<w[o]*pdf(v,mu[o],sd[o]))return v;
+  }
+  return (mu[0]+mu[1])/2;
+}
+async function declusterAsync(hist,leHist,nowY,isNewHist,thrC){
+  const ev=EV,n=ev.length,hn=hist.length;
+  const t=Float64Array.from(ev,e=>e.t/DAY),m=Float64Array.from(ev,e=>e.mag),pw=m.map(v=>Math.pow(10,-v));
+  const X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n);
+  ev.forEach((e,i)=>{const R=6371-e.dep,la=e.lat*Math.PI/180,lo=e.lon*Math.PI/180;
+    X[i]=R*Math.cos(la)*Math.cos(lo);Y[i]=R*Math.cos(la)*Math.sin(lo);Z[i]=R*Math.sin(la);});
+  const al=hn>0&&n>=hn&&ev[0].id===hist[0].id&&ev[hn-1].id===hist[hn-1].id&&ev[hn>>1].id===hist[hn>>1].id;
+  const le=new Float64Array(n).fill(Infinity);let j0=1;
+  if(al&&leHist&&leHist.length===hn){for(let j=0;j<hn;j++)le[j]=leHist[j]==null?Infinity:leHist[j];j0=hn;} // el pasado no cambia: solo se calculan los eventos nuevos
+  for(let j=j0;j<n;j++){
+    let best=Infinity;
+    for(let i=0;i<j;i++){
+      if(m[i]<m[j])continue;
+      const dx=X[i]-X[j],dy=Y[i]-Y[j],dz=Z[i]-Z[j],q=dx*dx+dy*dy+dz*dz;
+      const eta=Math.max(t[j]-t[i],1e-6)*Math.pow(q<.01?.01:q,.8)*pw[i];
+      if(eta<best)best=eta;
+    }
+    if(best<Infinity)le[j]=Math.log10(best);
+    if(j%200===0)await new Promise(r=>setTimeout(r));
+  }
+  const thr=(j0>1&&thrC!=null)?thrC:gmm2([...le].filter(isFinite)),main=new Set();
+  ev.forEach((e,j)=>{if(!(isFinite(le[j])&&le[j]<thr))main.add(e.id);});
+  if(ev!==EV)return;
+  MAIN=main;MAINREADY=true;
+  if(isNewHist&&al)store.set("eq6h4",{y:nowY,thr,ev:hist.map(pk),le:Array.from(le.subarray(0,hn),v=>isFinite(v)?Math.round(v*1e4)/1e4:null)});
+}
+
+/* ---------- ventanas y estadística ---------- */
+const ub=(a,v)=>{let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<=v)l=m+1;else h=m;}return l;};
+const count=(ts,w)=>ub(ts,w[1])-ub(ts,w[0]);
+function wins(win,E){
+  const span=win*DAY,peers=[],d=new Date(E),nowT=Date.now();
+  if(win===365){
+    for(let y=Y0+1;y<=new Date().getUTCFullYear();y++){
+      if(y===d.getUTCFullYear())continue;
+      let e=Date.UTC(y,d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes());
+      if(new Date(e).getUTCMonth()!==d.getUTCMonth())e-=DAY;
+      if(e<=nowT)peers.push([e-span,e,y]);
+    }
+  }else{
+    for(let e=Date.UTC(Y0,0,1)+span;e<=nowT;e+=DAY)if(Math.abs(e-E)>=span)peers.push([e-span,e]);
+  }
+  return{target:[E-span,E,d.getUTCFullYear()],peers};
+}
+const pc=(s,p)=>{const i=(s.length-1)*p/100,lo=Math.floor(i);return s[lo]+(s[Math.min(lo+1,s.length-1)]-s[lo])*(i-lo);};
+
+
+/* ---------- estadística ---------- */
+const CAT=["#2e78d2","#9dbde6","#c0d8cb","#efa7a7","#e04b4b"];
+const ST={mag:6,per:"365",cat:"all",win:365,span:"2",follow:true,hlTouched:false,hl:new Set()};
+const lab=y=>(y-1)+"–"+String(y).slice(-2);
+const kOf=(v,e)=>v<e[0]?0:v<e[1]?1:v<=e[2]?2:v<=e[3]?3:4;
+function stat(h,c){
+  const s=[...h].sort((a,b)=>a-b),e=[5,25,75,95].map(p=>pc(s,p));
+  return{c,h,e,k:kOf(c,e),mean:h.reduce((a,b)=>a+b,0)/h.length,more:h.filter(v=>v>c).length};
+}
+function analyse(list,win,E){
+  const ts=list.map(e=>e.t),{target,peers}=wins(win,E);
+  return Object.assign(stat(peers.map(p=>count(ts,p)),count(ts,target)),{peers,target});
+}
+function ranges(e){const a=Math.ceil(e[0]),b=Math.ceil(e[1]),c=Math.floor(e[2]),d=Math.floor(e[3]);
+  return[(a-1)+" o menos",a+" a "+(b-1),b+" a "+c,(c+1)+" a "+d,(d+1)+" o más"];}
+function build(list,per,E){
+  const ts=list.map(e=>e.t),nowY=new Date().getUTCFullYear(),d=new Date(E),ty=d.getUTCFullYear(),out=[];
+  for(let y=per==="365"?Y0+1:Y0;y<=nowY;y++){
+    let s;
+    if(per==="365"){let e=Date.UTC(y,d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes());
+      if(new Date(e).getUTCMonth()!==d.getUTCMonth())e-=DAY;if(e>Date.now())continue;s=e-365*DAY;}
+    else s=Date.UTC(y,0,1);
+    const c=new Array(366).fill(0);let i=ub(ts,s),k=0;
+    for(let q=1;q<=365;q++){const lim=s+q*DAY;while(i<ts.length&&ts[i]<=lim){k++;i++;}c[q]=k;}
+    out.push({y,c});
+  }
+  const T=out.find(o=>o.y===ty),cut=per==="365"?365:Math.min(365,Math.floor((E-Date.UTC(ty,0,1))/DAY));
+  const peers=out.filter(o=>o!==T);
+  return{out,T,peers,cut,c:T.c[cut],vals:peers.map(o=>o.c[cut])};
+}
+
+/* ---------- gráficos ---------- */
+function hist(svg,A,w,h,tag){
+  const all=A.h.concat(A.c),lo=Math.min(...all),hi=Math.max(...all);
+  const bw=Math.max(1,Math.ceil((hi-lo+1)/30)),nb=Math.floor((hi-lo)/bw)+1,bins=Array(nb).fill(0);
+  A.h.forEach(v=>bins[Math.floor((v-lo)/bw)]++);
+  const P=8,B=20,T=32,iw=w-2*P,ih=h-T-B,mx=Math.max(...bins),x=v=>P+(v-lo)/(nb*bw)*iw,m=x(A.c+.5);
+  let s=bins.map((n,i)=>{const hh=n/mx*ih;
+    return `<rect x="${x(lo+i*bw)+1}" y="${T+ih-hh}" width="${iw/nb-2}" height="${hh}" fill="${CAT[kOf(lo+i*bw+(bw-1)/2,A.e)]}"/>`;}).join("");
+  s+=`<line x1="${m}" x2="${m}" y1="${T-8}" y2="${T+ih}" stroke="${CAT[0]}" stroke-width="2"/>`;
+  s+=`<text x="${Math.min(Math.max(m,60),w-60)}" y="${T-14}" text-anchor="middle" style="fill:${CAT[0]};font-weight:700">${tag}</text>`;
+  s+=`<line x1="${P}" x2="${w-P}" y1="${T+ih}" y2="${T+ih}" stroke="var(--line)"/>`;
+  for(let i=0;i<=4;i++){const v=Math.round(lo+nb*bw*i/4);s+=`<text x="${x(v)}" y="${h-5}" text-anchor="middle">${v}</text>`;}
+  svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.innerHTML=s;
+}
+function grid(mx,step,x0,x1,y,H){let s="";
+  for(let v=0;v<=mx;v+=step)s+=`<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${x0-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  return s;}
+function yearsBars(A){
+  const d=A.peers.map((p,i)=>({y:p[2],v:A.h[i]})).concat({y:A.target[2],v:A.c}).sort((a,b)=>a.y-b.y);
+  const W=900,H=290,L=40,T=10,B=26,iw=W-L-6,ih=H-T-B,mx=Math.ceil(Math.max(...d.map(o=>o.v))/20)*20,bw=iw/d.length,y=v=>T+ih-v/mx*ih;
+  let s=grid(mx,20,L,W,y);
+  d.forEach((o,i)=>{s+=`<rect x="${L+i*bw+1}" y="${y(o.v)}" width="${bw-2}" height="${o.v/mx*ih}" fill="${o.y===A.target[2]?"#ee6a3a":"#a39f98"}"><title>${lab(o.y)}: ${o.v}</title></rect>`;
+    if((o.y-1977)%6===0)s+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${o.y-1}</text>`;});
+  s+=`<line x1="${L}" x2="${W}" y1="${y(A.mean)}" y2="${y(A.mean)}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${L+4}" y="${y(A.mean)-4}">media ${A.mean.toFixed(0)}</text>`;
+  $("years").setAttribute("viewBox",`0 0 ${W} ${H}`);$("years").innerHTML=s;
+}
+function cumul(S,E){
+  const W=900,H=430,L=48,R=16,T=12,B=30,iw=W-L-R,ih=H-T-B,n=365;
+  const mx0=Math.max(...S.out.map(o=>o.c[n]),1),step=[1,2,5,10,20,50,100].find(q=>mx0/q<=9),mx=Math.ceil(mx0/step)*step;
+  const x=d=>L+d/n*iw,y=v=>T+ih-v/mx*ih;
+  const stair=(c,len)=>{let p=`M${x(0)},${y(c[0])}`;for(let d=1;d<=len;d++)if(c[d]!==c[d-1])p+=`H${x(d)}V${y(c[d])}`;return p+`H${x(len)}`;};
+  const q=[5,25,50,75,95].map(()=>[]);
+  for(let d=0;d<=n;d++){const a=S.peers.map(o=>o.c[d]).sort((u,v)=>u-v);[5,25,50,75,95].forEach((p,i)=>q[i].push(pc(a,p)));}
+  const poly=(u,l)=>"M"+u.map((v,d)=>x(d)+","+y(v)).join("L")+"L"+l.map((v,d)=>x(d)+","+y(v)).reverse().join("L")+"Z";
+  let s=grid(mx,step,L,W-R,y);
+  s+=`<path d="${poly(q[4],q[0])}" fill="#c0d8cb" opacity=".3"/><path d="${poly(q[3],q[1])}" fill="#c0d8cb" opacity=".6"/>`;
+  S.peers.forEach(o=>s+=`<path d="${stair(o.c,n)}" fill="none" stroke="#a39f98" stroke-width=".7" opacity=".55"/>`);
+  s+=`<path d="${stair(q[2],n)}" fill="none" stroke="var(--fg)" stroke-width="2.6"/>`;
+  S.out.filter(o=>ST.hl.has(o.y)).forEach(o=>{const ln=o===S.T?S.cut:n;
+    s+=`<path d="${stair(o.c,ln)}" fill="none" stroke="${CAT[0]}" stroke-width="2.3"/><circle cx="${x(ln)}" cy="${y(o.c[ln])}" r="4.5" fill="${CAT[0]}"/><text x="${x(ln)-8}" y="${y(o.c[ln])-8}" text-anchor="end" style="fill:${CAT[0]};font-weight:700">${ST.per==="365"?lab(o.y):o.y}</text>`;});
+  const base=ST.per==="365"?E-365*DAY:Date.UTC(new Date(E).getUTCFullYear(),0,1),b=new Date(base);
+  const mn=t=>new Date(t).toLocaleString("es",{month:"short",timeZone:"UTC"}).replace(".","");
+  s+=`<text x="${x(0)}" y="${H-8}" text-anchor="middle">${mn(base)}</text>`;
+  for(let mm=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,1));;mm=new Date(Date.UTC(mm.getUTCFullYear(),mm.getUTCMonth()+1,1))){
+    const d=(mm-base)/DAY;if(d>n)break;if(ST.per==="365"&&n-d<12)continue;
+    s+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle">${mn(mm)}</text>`;}
+  $("cum").setAttribute("viewBox",`0 0 ${W} ${H}`);$("cum").innerHTML=s;
+}
+let hlKey="";
+function hlUI(S){
+  const yl=y=>ST.per==="365"?lab(y):y,key=ST.per+S.out.length;
+  if(key!==hlKey){hlKey=key;
+    $("hlist").innerHTML=`<div class="hh"><span id="hlcnt"></span><a id="hlclr">Borrar todo</a></div>`+S.out.map(o=>o.y).sort((a,b)=>b-a)
+      .map(y=>`<label><input type="checkbox" value="${y}"><span>${yl(y)}</span></label>`).join("");}
+  $("hlsum").textContent=ST.hl.size===1?yl([...ST.hl][0]):ST.hl.size?ST.hl.size+" de 5":"Ninguno";
+  $("hlcnt").textContent=ST.hl.size+" de 5";
+  $("hlist").querySelectorAll("input").forEach(i=>{i.checked=ST.hl.has(+i.value);});
+}
+
+/* ---------- interfaz ---------- */
+function seg(id,key,opts){
+  const el=$(id);
+  el.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" class="${String(ST[key])===String(v)?"on":""}">${l}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    ST[key]=(key==="mag"||key==="win")?+b.dataset.v:b.dataset.v;if(key==="per"){ST.hl.clear();ST.hlTouched=false;}
+    seg(id,key,opts);render();};
+}
+$("hlist").addEventListener("change",e=>{
+  const y=+e.target.value;ST.hlTouched=true;if(e.target.checked){if(ST.hl.size>=5){e.target.checked=false;return;}ST.hl.add(y);}else ST.hl.delete(y);render();});
+$("hlist").addEventListener("click",e=>{if(e.target.id==="hlclr"){ST.hl.clear();ST.hlTouched=true;hlKey="";render();}});
+function spellTxt(A){
+  if(A.k!==0&&A.k!==4)return"";
+  const q=A.k===0;let n=0,prev=-1e18;
+  A.peers.forEach((p,i)=>{if(q?A.h[i]<=A.c:A.h[i]>=A.c){if(p[1]-prev>30*DAY)n++;prev=p[1];}});
+  if(!n)return"";
+  const yrs=(A.peers[A.peers.length-1][1]-A.peers[0][1])/(365.25*DAY),per=yrs/n;
+  const ph=per<.6?`unas ${Math.round(1/per)} veces al año`:per<1.5?"aproximadamente una vez al año":`aproximadamente una vez cada ${Math.round(per)} años`;
+  return ` Un período de 30 días tan ${q?"tranquilo":"activo"} ocurre ${ph}.`;
+}
+function tAxis(t0,E,x,yb){
+  const span=E-t0;let s="";
+  for(let yr=new Date(t0).getUTCFullYear();yr<=new Date(E).getUTCFullYear();yr++)for(const m of [0,3,6,9]){
+    const t=Date.UTC(yr,m,1);if(t<t0||t>E)continue;
+    if(span>6*365*DAY&&!(m===0&&yr%5===0))continue;
+    const mon=new Date(t).toLocaleString("es",{month:"short",timeZone:"UTC"}).replace(".","");
+    s+=`<text x="${x(t)}" y="${yb}" text-anchor="middle">${mon}</text>`+(m===0?`<text x="${x(t)}" y="${yb+12}" text-anchor="middle">${yr}</text>`:"");
+  }
+  return s;
+}
+function sec30(E,view){
+  const W=900,L=48,R=14,iw=W-L-R,first=Date.UTC(Y0,0,1),span=ST.span==="all"?E-first:+ST.span*365*DAY,t0=E-span,mg="M"+ST.mag+"+";
+  const all=EV.filter(e=>e.mag>=ST.mag&&e.t<=E),l30=all.filter(e=>e.t>E-30*DAY),mains=l30.filter(e=>isMain(e)).length;
+  const big=l30.reduce((a,e)=>!a||e.mag>a.mag?e:a,null);
+  $("t1").textContent=`Cada terremoto ${mg}, con los últimos 30 días marcados`;
+  $("l1").innerHTML=`<span><b class="dot" style="background:${CAT[0]}"></b>Mainshock</span><span><b class="dot" style="background:#b0aeaa"></b>Réplica</span><span>El tamaño del punto sigue la magnitud</span>`;
+  const pts=view.filter(e=>e.t>t0&&e.t<=E).sort((a,b)=>b.mag-a.mag);
+  const H=270,T=22,B=34,ih=H-T-B,x=t=>L+(t-t0)/span*iw,mm=Math.max(...pts.map(e=>e.mag),ST.mag);
+  const ym=Math.max(Math.ceil((mm+.05)*2)/2,ST.mag+1),y=m=>T+ih-(m-ST.mag)/(ym-ST.mag)*ih;
+  let s="";
+  for(let v=ST.mag;v<=ym+1e-9;v+=.5)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`;
+  s+=`<rect x="${x(E-30*DAY)}" y="${T}" width="${x(E)-x(E-30*DAY)}" height="${ih}" fill="var(--sel)" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${x(E)}" y="${T-7}" text-anchor="end" style="fill:var(--fg);font-weight:700">Últimos 30 días</text>`;
+  TIPPTS=pts;
+  pts.forEach((e,i)=>{const inn=e.t>E-30*DAY,mn=isMain(e);
+    s+=`<circle cx="${x(e.t)}" cy="${y(e.mag)}" r="${1.5+(e.mag-6)*2.6}" fill="${inn?(mn?CAT[0]:"#8d8b86"):(mn?"#9dbde6":"#b9b7b1")}" opacity="${inn?1:.8}" data-i="${i}"></circle>`;});
+  s+=tAxis(t0,E,x,H-18);
+  $("sc").setAttribute("viewBox",`0 0 ${W} ${H}`);$("sc").innerHTML=s;
+  $("sctext").textContent=l30.length?`Los últimos 30 días: ${l30.length} ${l30.length===1?"terremoto":"terremotos"} ${mg}, ${mains} ${mains===1?"mainshock":"mainshocks"} y ${l30.length-mains} ${l30.length-mains===1?"réplica":"réplicas"}. El mayor fue M${big.mag.toFixed(1)}, ${big.place}, el ${new Date(big.t).toLocaleDateString("es",{day:"numeric",month:"short",timeZone:"UTC"})}.`:`No hubo terremotos ${mg} en los últimos 30 días.`;
+
+  $("t2").textContent=`Terremotos ${mg} en cada período de 30 días`;
+  $("l2").innerHTML=`<span><b class="sq" style="background:${CAT[0]}"></b>Los 30 días leídos</span><span><b class="sq" style="background:#a39f98"></b>Períodos de 30 días anteriores</span><span><b class="sq" style="background:#c0d8cb"></b>Mitad central de todos los períodos</span><span><b class="sq" style="background:#e1eee7"></b>90 % central</span>`;
+  const nb=Math.max(1,Math.floor(span/(30*DAY))),tb=E-nb*30*DAY,ts=view.map(e=>e.t),cs=[];
+  for(let k=0;k<nb;k++)cs.push(ub(ts,tb+(k+1)*30*DAY)-ub(ts,tb+k*30*DAY));
+  const V=analyse(view,30,E),e=V.e,H2=250,T2=10,ih2=H2-T2-34,mx0=Math.max(...cs,e[3],1);
+  const stp=[1,2,5,10,20,50].find(q=>mx0/q<=7)||50,mx=Math.ceil(mx0/stp)*stp,y2=v=>T2+ih2-v/mx*ih2,bw=iw/nb,x2=t=>L+(t-tb)/(E-tb)*iw,g=nb<150?1:0;
+  let b=grid(mx,stp,L,W-R,y2);
+  b+=`<rect x="${L}" y="${y2(e[3])}" width="${iw}" height="${y2(e[0])-y2(e[3])}" fill="#c0d8cb" opacity=".35"/><rect x="${L}" y="${y2(e[2])}" width="${iw}" height="${y2(e[1])-y2(e[2])}" fill="#c0d8cb" opacity=".75"/>`;
+  cs.forEach((c,k)=>b+=`<rect x="${L+k*bw+g}" y="${y2(c)}" width="${Math.max(bw-2*g,.5)}" height="${c/mx*ih2}" fill="${k===nb-1?CAT[0]:"#a39f98"}"><title>${c}</title></rect>`);
+  b+=`<line x1="${L}" x2="${W-R}" y1="${y2(V.mean)}" y2="${y2(V.mean)}" stroke="var(--fg)" stroke-dasharray="3 3"/>`+tAxis(tb,E,x2,H2-18);
+  $("sb").setAttribute("viewBox",`0 0 ${W} ${H2}`);$("sb").innerHTML=b;
+  $("sbnote").textContent="Cada barra es un período de 30 días, uno tras otro, así que ninguno comparte un día. El sombreado es la mitad central y el 90 % central de todos los períodos de 30 días desde 1976.";
+}
+function render(){
+  if(!EV.length)return;
+  const win=ST.win,u=win===365?"año":"mes",live=isLive(),E=live?Date.now():Date.parse($("end").value+"T00:00:00Z")+DAY,dl=live?"":dlong($("end").value);
+  const A=analyse(EV,win,E),ty=new Date(E).getUTCFullYear(),tl=win===365?lab(ty):"últimos 30 días";
+  $("title").textContent=live?(win===365?"¿Hay más terremotos de lo usual este año?":"¿Hay más terremotos de lo usual ahora mismo?"):`¿Hubo más terremotos de lo usual en ${win===365?"el año que termina":"los 30 días que terminan"} el ${dl}?`;
+  $("endl").textContent=win===365?"Año que termina":"30 días que terminan";
+  ["cPer","cHl","s365"].forEach(i=>$(i).style.display=win===365?"":"none");
+  ["cSpan","s30"].forEach(i=>$(i).style.display=win===30?"":"none");
+  const ADJ=win===365?["fue inusualmente tranquilo","fue del lado tranquilo","fue casi promedio","fue activo, pero no inusual","fue inusualmente activo"]:["fueron inusualmente tranquilos","fueron del lado tranquilo","fueron casi promedio","fueron activos, pero no inusuales","fueron inusualmente activos"];
+  const subj=live?(win===365?"El último año":"Los últimos 30 días"):(win===365?`El año que termina el ${dl}`:`Los 30 días que terminan el ${dl}`);
+  $("verdict").textContent=A.k===4?"Sí.":A.k===0?"No — menos.":"No.";$("vsub").textContent=`${subj} ${ADJ[A.k]}.`;
+  $("th1").textContent=`Terremotos en ${win===365?"el último año":"los últimos 30 días"}`;
+  const R=ranges(A.e),T=["<b>No</b> — menos.","<b>No.</b> Del lado tranquilo","<b>No.</b> Casi promedio","<b>No.</b> Activo, pero no inusual","<b>Sí.</b>"];
+  $("bands").innerHTML=[4,3,2,1,0].map(i=>`<tr class="${i===A.k?"on":""}"><td><i class="chip" style="background:${CAT[i]}"></i></td><td class="r">${R[i]}</td><td>${T[i]}</td></tr>`).join("");
+  $("nowc").textContent=A.c;$("nowl").textContent=win===30?(live?"los últimos 30 días":`los 30 días que terminan el ${dl}`):`${tl}${live?", ahora mismo":""}`;
+  $("more").innerHTML=win===30?`<b>${Math.round(A.more/A.h.length*100)} %</b>de los períodos de 30 días tuvieron más`:`<b>${A.more}</b>de ${A.h.length} otras ventanas tuvieron más`;
+  hist($("hist"),A,520,210,win===30?(live?"ahora":new Date(E-DAY/2).toLocaleDateString("es",{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","")):tl);
+  $("range").textContent=`En el 90 % de los ${win===365?"años":"períodos de 30 días desde 1976"} se esperan entre ${Math.ceil(A.e[0])} y ${Math.floor(A.e[3])} terremotos M6+. ${live?`En los últimos ${win} días hubo`:`En ${win===365?"el año que termina":"los 30 días que terminan"} el ${dl} hubo`} ${A.c}.`+(win===30?spellTxt(A):"");
+  $("yc").style.display=win===365?"":"none";
+  if(win===365){yearsBars(A);$("yfoot").textContent="Cada barra cubre los 365 días que terminan el "+new Date(E).toLocaleString("es",{dateStyle:"long",timeStyle:"short"})+".";}
+
+  let view=EV.filter(e=>e.mag>=ST.mag);if(ST.cat==="main")view=view.filter(e=>isMain(e));
+  if(win===30){sec30(E,view);}else{const S=build(view,ST.per,E),nm=`M${ST.mag}+`+(ST.cat==="main"?" mainshocks":" terremotos"),sl=ST.per==="365"?lab(S.T.y):S.T.y;
+  $("ctitle").textContent=`Terremotos ${nm.replace(" terremotos","")}${ST.cat==="main"?"":""} acumulados en el mundo`.replace("mainshocks acumulados","mainshocks acumulados");
+  const M=stat(S.vals,S.c);
+  $("mpct").innerHTML=`<b>${Math.round(M.more/M.h.length*100)} %</b>de los años tuvieron más ${ST.cat==="main"?"mainshocks":"terremotos"} M${ST.mag}+${ST.per==="ytd"?" al "+new Date(E).toLocaleDateString("es",{day:"numeric",month:"long",timeZone:"UTC"}):""}`;
+  hist($("mini"),M,300,110,`${sl}: ${S.c}`);
+  if(!ST.hlTouched){ST.hl.clear();ST.hl.add(S.T.y);}   // por defecto: el último año
+  hlUI(S);cumul(S,E);
+  $("leg").innerHTML=`<span><i style="background:${CAT[0]}"></i>Años destacados</span><span><i style="background:#a39f98"></i>Otros años desde 1976</span><span><i style="background:var(--fg)"></i>Año promedio (mediana)</span><span><i style="background:#c0d8cb"></i>Mitad central / 90 % central</span>`;
+  $("cnote").textContent=`Cada línea tenue es uno de los ${S.peers.length} otros años. La banda interior abarca el 50 % central y la exterior el 90 % central.${ST.cat==="main"?" Se eliminaron las réplicas: cada secuencia cuenta una vez.":""}`;}
+  const l7=EV[EV.length-1];
+  $("latest7").textContent=l7?`último M6+: ${new Date(l7.t).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,"")}, M${l7.mag.toFixed(1)} ${l7.place}`:"";
+  $("snap").textContent=`Instantánea del catálogo construida ${new Date(lastOK).toUTCString()}; eventos en vivo añadidos desde el feed de un día del USGS.`;
+  $("back").style.display=ST.follow?"none":"";
+  const last=EV[EV.length-1];
+  $("status").textContent=`Actualizado ${new Date(lastOK).toLocaleTimeString()} · se renueva cada 5 min · último M6+: M${last.mag.toFixed(1)} ${last.place} (hace ${ago(Date.now()-last.t)})`;
+}
+function ago(ms){const m=ms/6e4;return m<60?Math.round(m)+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" días";}
+seg("sWin","win",[[365,"El último año"],[30,"Últimos 30 días"]]);
+seg("sMag","mag",[[6,"M6+"],[7,"M7+"]]);
+seg("sPer","per",[["365","Últimos 365 días"],["ytd","Este año"]]);
+seg("sCat","cat",[["all","Todos"],["main","Solo mainshocks"]]);
+seg("sSpan","span",[["2","2 años"],["5","5 años"],["all","Todo el registro"]]);
+document.addEventListener("click",e=>{const d=$("hlD");if(d&&d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("hlD");if(d)d.open=false;}});
+$("end").addEventListener("change",()=>{if(!$("end").value)$("end").value=todayStr();ST.follow=isLive();render();});
+$("back").addEventListener("click",e=>{e.preventDefault();$("end").value=todayStr();ST.follow=true;render();});
+
+/* ---------- tooltip de los puntos: magnitud, mainshock o réplica, lugar y fecha ---------- */
+(function(){
+  const tip=$("tip"),sc=$("sc");
+  const show=(c,x,y)=>{
+    const e=TIPPTS[+c.getAttribute("data-i")];if(!e){tip.style.display="none";return;}
+    const kind=MAINREADY?(MAIN.has(e.id)?"mainshock":"réplica"):"";
+    const d=new Date(e.t).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,"");
+    tip.innerHTML="";
+    const l1=document.createElement("b");l1.textContent="M"+e.mag.toFixed(1)+(kind?" · "+kind:"");
+    const l2=document.createElement("div");l2.textContent=e.place||"";
+    const l3=document.createElement("div");l3.textContent=d;l3.style.color="var(--mut)";
+    tip.append(l1,l2,l3);tip.style.display="block";
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    let L=x-w/2,T=y-h-14;
+    if(L<8)L=8;if(L+w>innerWidth-8)L=innerWidth-w-8;
+    if(T<8)T=y+18;
+    tip.style.left=L+"px";tip.style.top=T+"px";
+  };
+  const at=ev=>ev.target&&ev.target.closest?ev.target.closest("circle[data-i]"):null;
+  sc.addEventListener("mouseover",ev=>{const c=at(ev);if(c)show(c,ev.clientX,ev.clientY);});
+  sc.addEventListener("mousemove",ev=>{const c=at(ev);if(c)show(c,ev.clientX,ev.clientY);else tip.style.display="none";});
+  sc.addEventListener("mouseleave",()=>{tip.style.display="none";});
+  sc.addEventListener("click",ev=>{const c=at(ev);if(c)show(c,ev.clientX,ev.clientY);else tip.style.display="none";});
+  document.addEventListener("scroll",()=>{tip.style.display="none";},{passive:true});
+})();
+$("end").value=todayStr();$("end").max=todayStr();
+refresh();
+setInterval(refresh,REFRESH);
+</script></body></html>
