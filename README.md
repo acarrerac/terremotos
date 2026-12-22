@@ -1,6 +1,5 @@
 # Are there more earthquakes than usual?
 
-![Preview](docs/portada.png)
 
 Interactive web page that compares M6+ earthquakes over the last year (or the last 30 days) with the full record since 1976, using the live USGS ComCat catalog. The interface is in Spanish.
 
