@@ -72,6 +72,8 @@ node tests/check.js
 - Zaliapin, I. and Ben-Zion, Y. (2013). Earthquake clusters in southern California I: Identification and stability. *Journal of Geophysical Research: Solid Earth*, 118, 2847–2864.
 - Inspired by the page "Are there more earthquakes than usual this year?" from Earthquake Insights (stats.earthquakeinsights.com/unusual). This code is independent.
 
+Built with assistance from Claude (Anthropic).
+
 ## Author
 
 Amilcar Carrera-Cevallos · Universidad Casa Grande, Guayaquil, Ecuador · ORCID 0000-0001-5554-2649
