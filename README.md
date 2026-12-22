@@ -1,5 +1,7 @@
 # Are there more earthquakes than usual?
 
+![Preview](docs/portada.png)
+
 Interactive web page that compares M6+ earthquakes over the last year (or the last 30 days) with the full record since 1976, using the live USGS ComCat catalog. The interface is in Spanish.
 
 **Site:** https://acarrerac.github.io/terremotos/
@@ -9,6 +11,7 @@ Interactive web page that compares M6+ earthquakes over the last year (or the la
 - Gives a verdict on a five-level scale (much quieter, quieter, about average, busy, unusually busy) based on the 5th, 25th, 75th and 95th percentiles of the historical windows.
 - 365-day and 30-day views, with a date picker going back to 1977.
 - M6+ and M7+ charts, with or without aftershocks (Zaliapin and Ben-Zion declustering).
+- Hovering over a point in the 30-day chart shows the magnitude, whether it is a mainshock or an aftershock, the place and the date.
 - Updates itself: the visitor's browser queries the USGS directly and refreshes every 5 minutes.
 
 ## How it works
